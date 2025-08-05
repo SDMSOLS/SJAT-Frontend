@@ -1,0 +1,125 @@
+<app-header></app-header>
+<section class="bg-gray-100">
+  <div class="container mx-auto py-6 px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+          <div class="max-w-lg">
+            <p [innerHTML]="aboutus"></p>  
+              
+          </div>
+          <div class="mt-12 md:mt-0">
+              <img src="https://img.freepik.com/free-photo/business-success-concept-wooden-table-top-view-hands-protecting-wooden-figures-people_176474-9273.jpg?w=740" alt="About Us Image" class="object-cover rounded-lg shadow-md">
+          </div>
+      </div>
+  </div>
+</section>
+<!-- start -->
+<div class="text-center ">
+
+
+  <div class="flex flex-wrap items-center mt-20 text-left text-center">
+      <div class="w-full md:w-3/5 lg:w-1/2 px-4">
+          <img [src]="imgUrl+'/'+visionList.uploadImages" alt="gem" class="inline-block rounded shadow-lg border border-merino-400">
+      </div>
+      <div class="w-full md:w-2/5 lg:w-1/2 px-4 text-center md:text-left lg:pl-12">
+          <div class="font-bold mt-8 text-xl md:mt-0 sm:text-2xl">
+            {{visionList.type}}
+          </div>
+          <div class="sm:text-sm mt-6">
+            {{visionList.description}}
+          </div>
+      </div>
+  </div>
+
+  <div class="flex flex-wrap items-center mt-20 text-left text-center">
+      <div class="w-full md:w-3/5 lg:w-1/2 px-4">
+          <img [src]="imgUrl+'/'+misionList.uploadImages" alt="project members" class="inline-block rounded shadow-lg border border-merino-400">
+      </div>
+      <div class="w-full md:w-2/5 lg:w-1/2 px-4 md:order-first text-center md:text-left lg:pr-12">
+          <div class="font-bold mt-8 text-xl md:mt-0 sm:text-2xl">
+              {{misionList.type}}
+          </div>
+          <div class="sm:text-sm mt-6">
+            {{misionList.description}}
+          </div>
+      </div>
+  </div>
+
+ 
+</div>
+
+<!-- end -->
+<!-- <div class="dark:bg-black mt-10">
+    <div class="mx-auto max-w-5xl px-2 py-6 sm:py-8 lg:py-12 ">
+      <div class="relative mt-2 sm:mt-0 text-slate-700 dark:text-slate-400 font-semibold text-center tracking-wide capitalize text-xl sm:text-3xl">
+        <div class="absolute top-0 left-0 w-9 ">
+            <div class="flex flex-col">
+              <div class="inline-flex">
+                <div class="bg-red-500 rounded-s-full  w-full h-5"></div>
+                <div class="bg-amber-500 rounded-tr-full rounded-br-full w-full h-5"></div>
+              </div>
+              <div class="inline-flex">
+                <div class="bg-indigo-500 rounded-s-full w-full h-5"></div>
+                <div class="bg-sky-500 rounded-full w-full h-5"></div>
+              </div>
+                        <div class="inline-flex">
+                            <div class="bg-green-500 rounded-tl-full rounded-bl-full rounded-br-full w-full h-5"></div>
+                <div class=" w-full h-5"></div>
+              </div>
+            </div>
+          </div>
+        About us
+      </div>
+   
+      <div class="mx-5 my-8  sm:mx-0">
+        <div class="text-slate-700 dark:text-slate-400 leading-snug">
+
+        <div class="font-light tracking-wide text-justify">
+          <p [innerHTML]="aboutus"></p>  
+              </div>
+          
+           
+            <div class="flex flex-col items-center justify-center gap-y-3 sm:gap-y-5 my-10">
+        
+            <div class="text-slate-600 dark:text-slate-400 font-semibold text-lg sm:text-2xl tracking-wide">Still have a question?</div>
+            <div class="text-slate-600 dark:text-slate-400 font-thin text-center">You can
+              always <br/>contact us. We will answer you shortly!
+          
+            </div>
+            <div class="bg-black text-white uppercase w-28 sm:w-36 tracking-wider p-1.5 sm:p-2.5 flex items-center justify-center rounded-md"><a href="/contact-us">contact us</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div> -->
+
+    <app-footer></app-footer>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

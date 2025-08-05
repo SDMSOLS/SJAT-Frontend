@@ -1,0 +1,52 @@
+/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+@layer components {
+    .btn-addNew {
+      @apply px-3 py-2 text-xs text-sky-700 font-medium hover:rounded-md hover:text-white hover:cursor-pointer hover:bg-orange-400;
+    }
+    .btn-save {
+      @apply inline-flex w-full justify-center rounded-md bg-orange-400 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-green-500 sm:ml-3 sm:w-auto
+    }
+    .btn-delete {
+      @apply px-3 py-2 text-xs text-sky-700 font-medium hover:rounded-md hover:text-white hover:cursor-pointer hover:bg-orange-400;
+    }
+  }
+
+  .toast-top-center {
+    top: 90px;
+    left: 50%;
+    margin-left: -150px;
+  }
+
+  @media all and (max-width: 240px) {
+    .toast-top-center {
+      margin-left: -54px;
+    }
+  }
+  
+  @media all and (min-width: 241px) and (max-width: 320px) {
+    .toast-top-center {
+      margin-left: -64px;
+    }
+  }
+  
+  @media all and (min-width: 321px) and (max-width: 480px) {
+    .toast-top-center {
+      margin-left: -96px;
+    }
+  }
+  .active\:text-amber-700:active {
+    --tw-text-opacity: 1;
+    color: rgb(180 83 9 / var(--tw-text-opacity))  !important;
+}
+/* @media (max-width:767px){
+  .peer:checked~.peer-checked\:max-h-56 {
+      max-height: 22rem;
+  }
+  } */

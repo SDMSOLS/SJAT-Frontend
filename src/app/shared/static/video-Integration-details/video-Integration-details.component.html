@@ -1,0 +1,76 @@
+<app-header></app-header>
+<div class='mx-auto'>
+
+  <!--Gallery 1-->
+  <!--Responsive grid-->
+  <div class="mx-auto px-2 my-1">
+    <h2 class="text-4xl bg-yellow-400 p-4 rounded-sm text-gray-900 text-center">Video Details </h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-2">
+      <div class=""
+        *ngFor="let videoList of finalYtubeList| filter: searchText | paginate: { itemsPerPage: 6, currentPage: page}; let i = index">
+        <h3 class="text-2xl font-bold recpnm dark:text-white p-2 mr-2">{{videoList[1]}}</h3>
+        <iframe [src]="videoList[0]" class="mx-auto  w-full h-64 max-w-full bg-blue-600 object-contain mt-4 rounded-3xl "
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>{{videoList.description}}</iframe>
+        <!-- <img class="mx-auto h-56 w-full max-w-full bg-blue-600 object-contain mt-4" src="/images/y4CZSruoLgKdA6Y6mzQnT.png" alt="" /> -->
+
+      </div>
+
+    </div>
+  </div>
+
+  <app-footer></app-footer>
+
+
+
+
+
+
+<!-- <app-header></app-header>
+<section class="mx-auto py-12 text-blue-900 sm:py-16 lg:py-20 dark:bg-black">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+    <div class="mx-auto max-w-2xl text-center">
+      <div class="mt-2 text-2xl font-bold sm:text-4xl dark:text-white">Video Details</div>
+      <div class="mt-2 text-2xl font-bold sm:text-4xl">
+        <form class="">
+          <div class="relative ">
+            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+              <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+              </svg>
+            </div>
+            <input
+              class="block w-full items-end p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 placeholder:text-xs sm:placeholder:text-sm"
+              type="text" name="search" [(ngModel)]="searchText" autocomplete="off"
+              placeholder="Search by Video...">
+           
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      class="grid grid-cols-1 gap-y-6 text-center sm:mx-auto sm:max-w-sm md:mt-20 md:max-w-full md:grid-cols-4 md:gap-x-6 md:text-left lg:gap-x-4">
+      <div class=""
+        *ngFor="let videoList of finalYtubeList| filter: searchText | paginate: { itemsPerPage: 6, currentPage: page}; let i = index">
+        <h3 class="text-2xl font-bold recpnm dark:text-white">{{videoList[1]}}</h3>
+        <iframe [src]="videoList[0]" class="mx-auto  w-full h-64 max-w-full bg-blue-600 object-contain mt-4 rounded-3xl "
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>{{videoList.description}}</iframe>
+
+      </div>
+
+
+    </div>
+
+  </div>
+  <nav aria-label="Page navigation example" class="mt-10 flex justify-end dark:text-white">
+    <pagination-controls (pageChange)="page = $event"></pagination-controls>
+  </nav>
+</section>
+
+<app-footer></app-footer> -->

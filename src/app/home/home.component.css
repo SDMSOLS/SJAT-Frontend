@@ -1,0 +1,46 @@
+.triangle {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 20px 20px 0;
+    border-color: transparent #1a202c transparent transparent;
+  }
+  @media (max-width:767px) {
+    .slidetxt {
+      font-size: 12px;
+  }
+  }
+
+
+  .whatsapp_float {
+    position: fixed;
+    width: 56px;
+    height: 57px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    color: #fff;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 100;
+  }
+  
+  .whatsapp-icon {
+    margin-top: 16px;
+  }
+ 
+  /* for mobile */
+  @media screen and (max-width: 767px) {
+    .whatsapp-icon {
+      margin-top: 10px;
+    }
+    .whatsapp_float {
+      width: 40px;
+      height: 40px;
+      bottom: 20px;
+      right: 10px;
+      font-size: 22px;
+    }
+  }

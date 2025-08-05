@@ -1,0 +1,35 @@
+<app-site-header></app-site-header>
+<div class="container my-5 pb-5 align-items-center justify-content-center mt-24">
+    <div class="row cnt_box ">
+        <div class="jumbotron ">
+            <div class="codeInner boxs" style="background-color: #10d29440;
+        width: 619px;
+        margin-left: 417px;height:272px;">
+                <div class="textNotetop  text-center boxs">
+                    <!-- <h2 class="headSize">Enter Your Verification Code</h2> -->
+                    <h3>Verification Code Sent to <a href="mailto:{{email_id}}">{{email_id}}</a>.</h3>
+                </div>
+                <div class="codeResend boxs">
+                    <button class="btn btn-warning" style="background-color: yellow;">{{timeLeft}} Seconds
+                        Left....</button>
+                    <h3 class="mt-2">Enter the Code</h3>
+                </div>
+                <div class="form-group boxs">
+                    <ng-otp-input #ngOtpInput (onInputChange)="onOtpChange($event)" [config]="config"></ng-otp-input>
+                    <span *ngIf="otp" class="o-t-p">Entered otp :-{{otp}}</span>
+                </div>
+                <!-- <div class="buttonSpace submitButton codeBtn boxs">
+                <button type="submit" class="submitBtn3 btn btn-primary" (click)="onClickVerify()" >Submit</button>
+            </div> -->
+                <div class="pt-3 login-btn">
+                    <button type="button" (click)="onClickVerify()"
+                        class="font-medium text-white bg-indigo-700 rounded mt-5 px-5 py-2 tracking-wide right-0" style="
+                color: white;width:82px">Submit</button>
+                    <a (click)="onResend()" style="margin-left:7px">Resend OTP</a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-user-footer></app-user-footer>

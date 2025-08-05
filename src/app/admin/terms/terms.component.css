@@ -1,0 +1,15 @@
+
+.contract{
+    padding: 20px 40px;
+}
+
+@media(max-width:991px){
+    .contract{
+        padding: 20px 30px;
+    } 
+}
+@media(max-width:560px){
+    .contract {
+        padding: 20px 15px;
+    }
+}

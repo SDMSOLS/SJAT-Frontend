@@ -1,0 +1,4 @@
+.active\:text-amber-700:active {
+    --tw-text-opacity: 1;
+    color: rgb(180 83 9 / var(--tw-text-opacity))  !important;
+}

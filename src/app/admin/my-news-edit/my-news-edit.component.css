@@ -1,0 +1,233 @@
+
+.profile{
+    position: relative;
+    /* top: 100px; */
+  
+    width: 55%;
+    margin: 20px auto;
+    /* margin-bottom: 100px; */
+    background-color: #fff;
+    border-top: 5px solid #0c89f6;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 2.5px 5px #ccc;
+  }
+  .content{
+    /* position: absolute; */
+    min-height: 100%;
+    height: 100%;
+    width: 95%;
+    margin: 2.5% auto;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    /*border: 1px solid #eee;*/
+    /*background-color: yellow;*/
+    overflow: hidden;
+  }
+  
+  /*Media Queries
+  =========================*/
+  @media only screen and (min-width: 768px){ /*Desktop*/
+    .profile{ 
+      /* width: 450px; */
+    }
+    .search{
+      float: none;
+      /* top: 0; */
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+    }
+  }
+  @media only screen and (max-width: 768px){ /*Tablet*/
+    .profile{ 
+      width: 70%;
+    }
+    .search{
+      top: 0;
+      left: 0;
+      right: 0;
+      display: block;
+      margin: 0 auto;
+    }
+  }
+  @media only screen and (min-width: 320px) and (max-width: 520px){ /*Phone*/
+    .profile{
+      width: 90%;
+    }
+  }
+
+
+  [x-cloak] {
+    display: none;
+  }
+  
+  .svg-icon {
+    width: 1em;
+    height: 1em;
+  }
+  
+  .svg-icon path,
+  .svg-icon polygon,
+  .svg-icon rect {
+    fill: #333;
+  }
+  
+  .svg-icon circle {
+    stroke: #4691f6;
+    stroke-width: 1;
+  }
+
+
+  /* .bg-indigo-600 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(88 80 236 / var(--tw-bg-opacity));
+    background-image: url('/assets/owner-resturant.jpg');
+    background-repeat: no-repeat;
+} */
+
+.example-full-width {
+  width: 100%;
+}
+.main-image-upload-area {
+  width: 440px;
+  display: flex;
+  align-items: center;
+  }
+/* .image-input {
+  margin: 5px 0 0;
+  width: 326px;
+  display: flex;
+  
+  justify-content: space-between;
+  
+  align-items: center;
+  border: 1px dashed #a2bbef;
+  background: none;
+  border-radius: 4px;
+  height: 50px;
+  padding: 8px;
+  
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  } */
+  .image-input{
+  margin: 5px 0 0;
+  display: flex;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -ms-flex-align: center;
+  align-items: center;
+  border: 1px dashed #a2bbef;
+  background: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  padding:6px 10px;
+  width: 350px;
+  }
+.title-container {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-align: center;
+  align-items: center;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  }
+.image-label {
+  display:block;
+  font-size: 14px;
+  line-height: 20px;
+  margin-bottom: 0;
+  margin-left: 5px;
+  }
+.bottom-text {
+  font-size: 12px;
+  font-weight: 300;
+  font-style: italic;
+  color: #999;
+  text-align: left;
+  margin-left: 5px;
+  margin-bottom: 10px;
+  }
+.optional-text {
+  font-size: 14px;
+  color: #999;
+  display:block;
+  }
+  .style-as-link{
+      display: inline-block;
+      color: var(--primary-color);
+      cursor: pointer;
+      /* margin-left: 16px; */
+  }
+.example-full-width {
+  width: 100%;
+}
+.example-half-width {
+  width: 45%;
+}
+.example-quarter-width {
+  width: 23%;
+}
+.s7, .col.s8 {
+/* margin-left: auto; */
+left: auto;
+right: auto;
+width: 58%;
+}
+.right {
+float: right!important;
+}
+.button-group {
+border: 1px solid #ecedee;
+border-radius: 5px;
+margin: 0;
+width: 114px;
+position: relative;
+
+right: 10px;
+}
+.quill > .ql-container > .ql-editor.ql-blank::before{
+  font-size: 20px;
+  color: red;
+}
+.image_section{
+display: inline-block;
+position: relative;
+width: 60%;
+margin-right: 24px;
+}
+.dragdrop_sell input{
+width: 100%;
+height: 100px;
+}
+.image_ulpod img {
+height: 100%;
+width: 80%;
+object-fit: contain;
+}
+.image_ulpod {
+width: 100%;
+min-width: 70px;
+margin-right: 0;
+}
+.dragdrop{
+position: absolute!important;
+
+}
+.image_ulpod{
+position: relative;
+}
+.dragdrop input{
+ opacity: 0;
+top: -35px;
+left: 70px;
+width: 99px;
+height: 82px;
+position: absolute;
+}
+  

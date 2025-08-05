@@ -1,0 +1,19 @@
+::ng-deep .mat-expansion-panel-header.mat-expanded,
+::ng-deep .mat-expansion-panel-header.mat-expanded:hover,
+::ng-deep .mat-expansion-panel-header:hover {
+  background: transparent;
+}
+::ng-deep .specific-class > .mat-expansion-indicator:after {
+  color: red;
+}
+.mat-expansion-panel-header {
+  padding: 0 2px !important;
+}
+::ng-deep .mat-expansion-panel-body {
+  padding-left: 1px !important;
+  /* padding-right: 5px !important; */
+}
+
+.mat-expansion-panel .mat-expansion-panel-header.cdk-keyboard-focused:not([aria-disabled=true]), .mat-expansion-panel .mat-expansion-panel-header.cdk-program-focused:not([aria-disabled=true]), .mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:hover:not([aria-disabled=true]) {
+  background: transparent;
+  }

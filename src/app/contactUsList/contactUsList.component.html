@@ -1,0 +1,132 @@
+<div class="bg-slate-200 flex h-screen">
+    <app-left-aside></app-left-aside>
+     <!-- /Sidebar -->
+   
+     <div class="flex h-full w-full flex-col">
+       <!-- Navbar -->
+       <app-admin-header></app-admin-header>
+       <!-- /Navbar -->
+   
+       <!-- Main -->
+       <div class="h-full overflow-hidden md:pl-10">
+         <main id="dashboard-main" class="h-[calc(100vh-10rem)] overflow-auto px-4 py-10">
+           <!-- Put your content inside of the <main/> tag -->
+           <h1 class="text-2xl font-black text-gray-800">Contact Us List</h1>
+           <p class="mb-6 text-gray-600">Here's an overview of your Contact Us List list.</p>
+           <div class="flex flex-col md:flex-row gap-x-4 gap-y-8">
+            
+             <div class="min-h-full w-full rounded-xl bg-white p-5 md:p-10 shadow-md">
+              <div class="mt-4">
+                <mat-accordion>
+                  <mat-expansion-panel *ngFor="let contactUs of contactUsList; let i = index;">
+                    <mat-expansion-panel-header>
+                      <mat-panel-title>
+                        {{i+1}}. {{contactUs.firstName}}
+                      </mat-panel-title>
+  
+                    </mat-expansion-panel-header>
+                    <div>
+                      <p>{{contactUs.emailId}}</p>
+                      </div>
+                      <div>
+                        <p>{{contactUs.description}}</p>
+                       </div>
+                    <!-- <div class="px-4 py-4 sm:flex sm:flex-row-reverse sm:px-6">
+                      <a class="kupan_editblck" (click)="onClick2(subCatLst)"><img src="assets/editblack.svg" /></a>
+                    </div> -->
+                  </mat-expansion-panel>
+  
+                </mat-accordion>
+              </div>
+             </div>
+            
+           </div>
+         </main>
+       </div>
+       <!-- /Main -->
+     </div>
+   </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  

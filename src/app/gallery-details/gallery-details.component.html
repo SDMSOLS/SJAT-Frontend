@@ -1,0 +1,14 @@
+<app-header></app-header>
+<div class="flex flex-col md:grid md:grid-cols-3 gap-3">
+  <div *ngFor="let gellery of galleryList" class="relative rounded overflow-hidden">
+    <img [src]="imgUrl+'/'+gellery.uploadImages"  alt="Hanging Planters" class="w-full">
+    <!-- <div
+      class="cursor-pointer absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center text-2xl text-center text-white  font-medium group-hover:bg-opacity-60 transition">
+      {{gellery.title}}
+  </div> -->
+  </div>
+</div>
+<app-footer></app-footer>
+
+
+

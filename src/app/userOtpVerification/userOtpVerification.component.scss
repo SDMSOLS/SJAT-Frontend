@@ -1,0 +1,102 @@
+
+.codeInner h2
+{
+    //font-family: $playfairBold;
+     font-size: 50px;
+}
+.codeInner p
+{
+    font-size: 16px;
+   // font-family: $latoRegular;
+    line-height: 21px;
+    color: darkgray;
+    margin-top: 10px;
+}
+.codeInner
+{
+    text-align: center;
+    padding: 0;
+}
+.codeBox
+{
+    padding: 40px;
+    border: 1px solid #ccc;
+}
+.form-group
+{
+    margin-bottom: 0;
+}
+.submitBtn
+{
+   // @include submitbtn;
+    margin-bottom: 0;
+    // padding: 12px 62px;
+    border-radius: 24px;
+}
+.codeResend p
+{
+    font-size: 14px;
+    line-height: 17px;
+   // font-family: $latoRegular;
+    color: #d83333;
+}
+.codeResend 
+{
+    margin-bottom: 30px;
+}
+.codeResend span
+{
+    margin-right: 10px;
+    padding-right: 10px;
+    border-right: 1px solid #000;
+}
+.codeResend a
+{
+    color: black;
+    text-decoration: underline;
+}
+
+
+
+
+
+
+
+// MEDIA start
+
+@media(max-width:1199px){
+    .codeInner {
+        padding: 0 180px;
+    }
+    
+    
+} 
+@media(max-width:991px){
+    .codeInner {
+        padding: 0 50px;
+    }
+}
+@media(max-width:767px){  
+    .codeBox {
+        padding: 25px;
+    }
+}
+@media(max-width:560px){
+    .codeInner{
+        padding: 0 0px;
+    }
+    .codeBox {
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+}
+@media(max-width:414px){
+    .codeBox {
+        padding: 15px;
+        margin-bottom: 20px!important;
+    }
+}
+@media(max-width:320px){
+
+}
+// MEDIA END

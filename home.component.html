@@ -1,0 +1,1299 @@
+<div class="bg-slate-50">
+  <!-- search section -->
+  <div class="lg:flex lg:items-center lg:justify-between ml-2 sm:ml-5">
+
+    <div class="sm:flex sm:items-center sm:justify-between">
+      <label class="relative block pt-1">
+        <span class="sr-only">Search</span>
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+          <svg class="h-5 w-5 fill-slate-300" viewBox="0 0 20 20">Search</svg>
+        </span>
+        <input class="placeholder:italic placeholder:text-slate-400 placeholder:text-base bg-transparent inline-block w-60  md:w-96 border border-slate-300 rounded-md h-10 py-2 pl-2 pr-3 sm:pl-3  sm:pr-3 shadow-sm focus:outline-none focus:border-sky-500 focus:ring-sky-500 focus:ring-1 sm:text-sm aria-disabled:text-slate-100" placeholder="Search for an item or category..." type="text" name="search" />
+        <button class="w-10 md:w-16 px-3 m-2 border border-slate-300 rounded-md h-10 shadow-sm hover:outline-none hover:border-sky-500 hover:ring-sky-500 hover:ring-1">
+          <fa-icon [icon]="['fas', 'search']" class="h-5 w-5 pt-2 text-lg text-slate-500 hover:text-slate-700"></fa-icon>
+        </button>
+      </label>
+    </div>
+    <div class="uppercase text-blue-700">
+      need help<fa-icon [icon]="['fas', 'question-circle']" class="text-xl align-middle ml-2 mr-4"></fa-icon>
+    </div>
+  </div>
+  <!-- main section-->
+  <div class="md:grid md:grid-cols-[270px_290px_auto] ml-2 sm:ml-5"><!-- sm:grid sm:grid-cols-2 -->
+    <div class="group relative">
+      <div
+        class="flex items-center justify-between bg-zinc-300 w-auto h-10 border-r border-slate-400  uppercase tracking-wide p-2">
+        <div class="text-sm text-slate-600 font-semibold">category | 11</div>
+        <div class="btn-addNew" (click)="openModal('modal','category')">+ add new</div>
+      </div>
+
+      <!-- category tree view -->
+
+        <div class="h-full bg-zinc-100 w-auto border-r border-slate-400">
+          <cdk-tree [dataSource]="dataSource" [treeControl]="treeControl" cdkDropList (cdkDropListDropped)="drop($event)">
+            <!-- This is the tree node template for leaf nodes -->
+            <cdk-tree-node *cdkTreeNodeDef="let node; let i = index" cdkTreeNodePadding cdkDrag
+              [style.display]="shouldRender(node) ? 'flex' : 'none'" class="example-tree-node group/sub truncate"> 
+              <!-- use a disabled button to provide padding for tree leaf -->
+              <button mat-icon-button class="text-slate-100" disabled></button>
+              <span *ngIf="node.isButton" class="text-sky-700 hover:text-white py-6 text-xs font-bold  uppercase">
+                {{node.name}}
+              </span>
+              <span *ngIf="!node.isButton">
+                  {{node.name}}<fa-icon [icon]="['fas', 'edit']" class=" absolute text-sm right-12 invisible group-hover/sub:visible"></fa-icon><fa-icon (click)="openModal('modalDelete', 'sub-category')" [icon]="['fas', 'trash']" class=" absolute text-sm right-4 invisible group-hover/sub:visible"></fa-icon>
+                </span>
+            </cdk-tree-node>
+            
+            <!-- This is the tree node template for expandable nodes -->
+            <cdk-tree-node *cdkTreeNodeDef="let node; when: hasChild" cdkTreeNodePadding cdkDrag
+              [style.display]="shouldRender(node) ? 'flex' : 'none'" class="example-tree-node group/category">
+              <button mat-icon-button cdkTreeNodeToggle [attr.aria-label]="'Toggle ' + node.name"
+                (click)="node.isExpanded = !node.isExpanded" [style.visibility]="node.expandable ? 'visible' : 'hidden'">
+                <mat-icon class="mat-icon-rtl-mirror">
+                  {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+                </mat-icon>
+              </button>
+              <span>{{node.name}} <fa-icon [icon]="['fas', 'edit']" class=" absolute text-sm right-12 invisible group-hover/category:visible"></fa-icon><fa-icon (click)="openModal('modalDelete','category')" [icon]="['fas', 'trash']" class=" absolute text-sm right-4 invisible group-hover/category:visible"></fa-icon></span> 
+            </cdk-tree-node>
+          </cdk-tree>
+        </div>
+    
+    </div>
+    <!-- items list -->
+    <div class="group relative ">
+      <div class="flex items-center justify-between bg-zinc-300 w-auto h-10 border-r border-slate-400  uppercase tracking-wide p-2">
+        <div class="text-sm text-slate-600 font-semibold">items | 2</div>
+        <div class="btn-addNew">+ add new</div>
+      </div>
+      <div class="bg-stone-50 w-auto h-full border-r border-slate-400">
+        <ul role="list">
+          <li class=" bg-zinc-100  text-sm hover:bg-slate-600  hover:cursor-pointer relative cursor-default border-b group/item">
+            <div class="flex items-center text-slate-800 hover:text-white px-5 py-4">
+              <img src="../../../assets/veg-2.webp" alt="" class="bg-white h-3.5 w-3 flex-shrink-0">
+              <!-- Selected: "font-semibold", Not Selected: "font-normal" -->
+              <span class=" text-sm font-normal ml-3 block truncate">Sweets <fa-icon [icon]="['fas', 'edit']" class=" absolute text-sm right-12 invisible group-hover/item:visible"></fa-icon><fa-icon (click)="openModal('modalDelete','item')" [icon]="['fas', 'trash']" class=" absolute text-sm right-4 invisible group-hover/item:visible"></fa-icon></span>
+            </div>
+              <!-- <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Indian-vegetarian-mark.svg/1200px-Indian-vegetarian-mark.svg.png" alt="" class="h-2 w-2 flex-shrink-0">
+              Jamoon -->
+            </li>
+            <li class=" bg-zinc-100  text-sm hover:bg-slate-600  hover:cursor-pointer relative cursor-default border-b group/item">
+              <div class="flex items-center text-slate-800 hover:text-white px-5 py-4">
+                <img src="../../../assets/veg-2.webp" alt="" class="bg-white h-3.5 w-3 flex-shrink-0">
+                <!-- Selected: "font-semibold", Not Selected: "font-normal" -->
+                <span class=" text-sm font-normal ml-3 block truncate">Laddu <fa-icon [icon]="['fas', 'edit']" class=" absolute text-sm right-12 invisible group-hover/item:visible"></fa-icon><fa-icon (click)="openModal('modalDelete','item')" [icon]="['fas', 'trash']" class=" absolute text-sm right-4 invisible group-hover/item:visible"></fa-icon></span>
+              </div>
+                <!-- <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Indian-vegetarian-mark.svg/1200px-Indian-vegetarian-mark.svg.png" alt="" class="h-2 w-2 flex-shrink-0">
+                Jamoon -->
+              </li>
+              <li class=" bg-zinc-100  text-sm hover:bg-slate-600  hover:cursor-pointer relative cursor-default border-b group/item">
+                <div class="flex items-center text-slate-800 hover:text-white px-5 py-4">
+                  <img src="../../../assets/veg-2.webp" alt="" class="bg-white h-3.5 w-3 flex-shrink-0">
+                  <!-- Selected: "font-semibold", Not Selected: "font-normal" -->
+                  <span class=" text-sm font-normal ml-3 block truncate">Jamoon <fa-icon [icon]="['fas', 'edit']" class=" absolute text-sm right-12 invisible group-hover/item:visible"></fa-icon><fa-icon (click)="openModal('modalDelete','item')" [icon]="['fas', 'trash']" class=" absolute text-sm right-4 invisible group-hover/item:visible"></fa-icon></span>
+                </div>
+                  <!-- <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Indian-vegetarian-mark.svg/1200px-Indian-vegetarian-mark.svg.png" alt="" class="h-2 w-2 flex-shrink-0">
+                  Jamoon -->
+                </li>
+        </ul>
+        <!-- <button (click)="expandNode()">Expand Node</button> -->
+      </div>
+      
+      
+    </div>
+    <!-- item details -->
+    <div class="group relative ">
+      <div class=" items-center justify-between bg-zinc-300 h-10 border-r border-slate-400  uppercase tracking-wide p-2">
+        <div class="text-sm text-slate-600 ">
+          item details
+        </div>
+      </div>
+
+      <div class="flex flex-col bg-stone-50 w-auto pl-4"><!-- scroll-smooth md:scroll-auto md:overflow-y-auto max-h-screen -->
+        <div class="align-text-top ">
+          
+          <form class="group relative">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-6">
+              <mat-accordion class="pb-2 justify-stretch sm:col-span-6 mt-2" [multi]=multi openAll="true">
+        
+                <mat-expansion-panel class="mat-elevation-z0 bg-transparent " [expanded]="false" >
+                  <mat-expansion-panel-header class="specific-class">
+                    <mat-panel-title>
+                      <label class="block">
+                        <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-lg font-medium leading-6 text-slate-800">
+                          Basic details
+                        </span>
+                      </label>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <div class="sm:col-span-5 ">
+                    <input
+                      class="w-full bg-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none appearance-none text-sm font-semibold leading-6 text-slate-900 placeholder-slate-400 rounded-md py-2 pl-2 ring-1 ring-slate-200 shadow-sm"
+                      type="text" aria-label="Enter items" placeholder="Enter items..." value="Jamoon">
+                  </div>
+                  <div class="sm:col-span-1">
+                    <div class="relative">
+                      <button type="button" class="relative w-full cursor-default rounded-md bg-transparent py-2 pl-3 pr-10 text-left text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm sm:leading-6" aria-haspopup="listbox" aria-expanded="true" aria-labelledby="listbox-label">
+                        <span class="flex items-center">
+                          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Indian-vegetarian-mark.svg/1200px-Indian-vegetarian-mark.svg.png" alt="" class="h-2 w-2 flex-shrink-0">
+                          <span class="ml-2 block truncate">Veg</span>
+                        </span>
+                        <span class="pointer-events-none absolute inset-y-0 right-0 ml-1 flex items-center pr-1">
+                          <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M10 3a.75.75 0 01.55.24l3.25 3.5a.75.75 0 11-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 01-1.1-1.02l3.25-3.5A.75.75 0 0110 3zm-3.76 9.2a.75.75 0 011.06.04l2.7 2.908 2.7-2.908a.75.75 0 111.1 1.02l-3.25 3.5a.75.75 0 01-1.1 0l-3.25-3.5a.75.75 0 01.04-1.06z" clip-rule="evenodd" />
+                          </svg>
+                        </span>
+                      </button>
+                      <ul class="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm" tabindex="-1" role="listbox" aria-labelledby="listbox-label" aria-activedescendant="listbox-option-3">
+                        <!--
+                          Select option, manage highlight styles based on mouseenter/mouseleave and keyboard navigation.
+                  
+                          Highlighted: "bg-indigo-600 text-white", Not Highlighted: "text-gray-900"
+                        -->
+                        <li class="text-gray-900 relative cursor-default select-none py-2 pl-3 pr-9" id="listbox-option-0" role="option">
+                          <div class="flex items-center">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShlwVe8LsWDP0yDc93g0AxCpv2VCmH6PYnEtA93H_nIMoizAelEfIMiSBZgXUw0WU95p0&usqp=CAU" alt="" class="h-2 w-2 flex-shrink-0 rounded-full">
+                            <!-- Selected: "font-semibold", Not Selected: "font-normal" -->
+                            <span class="font-normal ml-1 block truncate">Non-veg</span>
+                          </div>
+                          <!-- <span class="text-indigo-600 absolute inset-y-0 right-0 flex items-center pr-4">
+                            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                              <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                            </svg>
+                          </span> -->
+                        </li>
+                  
+                        <!-- More items... -->
+                      </ul>
+                    </div>
+                  
+                    <!-- <div>
+                      <button type="button"
+                        class="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-transparent px-1 py-2 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-200 hover:bg-gray-50"
+                        id="menu-button" aria-expanded="true" aria-haspopup="true">
+                        Veg
+                        <svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd"
+                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                            clip-rule="evenodd" />
+                        </svg>
+                      </button>
+                    </div> -->
+                    <!-- <div class="absolute right-0 z-10 mt-2 w-28 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
+                      <div class="py-1" role="none">
+                        
+                        <a href="#" class="text-gray-700 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Non-veg</a>
+                        
+                        
+                      </div>
+                    </div> -->
+                    <!-- <input class="w-full focus:ring-2 focus:ring-blue-500 focus:outline-none appearance-none text-sm leading-6 text-slate-900 placeholder-slate-400 rounded-md py-2 pl-2 ring-1 ring-slate-200 shadow-sm" type="text" aria-label="Filter projects" placeholder="Veg..."> -->
+                  </div>
+                  <div class="sm:col-span-6 pt-3">
+        
+                    <textarea id="message" rows="5"
+                    class="w-full bg-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none appearance-none text-sm leading-6 text-slate-900 placeholder-slate-400 rounded-md py-2 pl-2 ring-1 ring-slate-200 shadow-sm" placeholder="Item Description &#10; Eg: Tangy vegetable patty. Served with lettuce, tomatoes, chopped onions, mayo and crips"></textarea>
+                    <label class="text-zinc-400 text-xs">
+                      Adding description will help increase the sales of this item
+                    </label>
+                  </div>
+                  <div class="border-t border-gray-300 sm:col-span-6 mt-3"></div>
+                </mat-expansion-panel>
+                <mat-expansion-panel class="mat-elevation-z0 bg-transparent" [expanded]="false">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      <label class="block">
+                        <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-lg font-medium leading-6 text-slate-800">
+                          Item pricing
+                        </span>
+                      </label>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
+  
+                    <div class="sm:col-span-2 sm:col-start-1">
+                      <label for="price" class="block">
+                        <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-xs font-light leading-6 text-slate-800 uppercase">
+                          price
+                        </span>
+                      </label>
+                      <!-- <label for="city" class="inline-block text-xs font-light uppercase leading-6 text-slate-800">Price</label><span class="inline-block text-red-500 text-xs ml-1">*</span> -->
+                      <div class="mt-0">
+                        <input type="text" name="price" id="price" class="block w-full bg-transparent rounded-md border-0 py-1.5 pl-2 text-slate-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none sm:text-sm sm:leading-6" value="₹100.00">
+                      </div>
+                      <label class="text-zinc-400 text-xs">
+                        Excluding all taxes
+                      </label>
+                    </div>
+            
+                    <div class="sm:col-span-2">
+                      <label for="packaging" class="block">
+                        <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-xs font-light leading-6 text-slate-800 uppercase">
+                          packaging
+                        </span>
+                      </label>
+                      <div class="mt-0">
+                        <input type="text" name="packaging" id="packaging" autocomplete="address-level1" class="block w-full bg-transparent rounded-md border-0 py-1.5 pl-2 text-slate-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none sm:text-sm sm:leading-6" value="₹5.00">
+                      </div>
+                      <label class="text-zinc-400 text-xs">
+                        Excluding all taxes
+                      </label>
+                    </div>
+            
+                    <div class="sm:col-span-2">
+                      <label for="gst" class="block">
+                        <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-xs font-light leading-6 text-slate-800 uppercase">
+                          gst
+                        </span>
+                      </label>
+                      <button type="button"
+                          class="inline-flex w-full justify-left gap-x-1.5 rounded-md bg-transparent pl-2 py-2 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-200 hover:bg-gray-50"
+                          id="menu-button" aria-expanded="true" aria-haspopup="true">
+                          5%
+                          <svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                              clip-rule="evenodd" />
+                          </svg>
+                        </button>
+                    </div>
+                    <div class="sm:col-span-6 bg-slate-300 h-24 pl-4 pt-2 pb-2">
+                      <label class="block text-slate-700 text-sm">Final Price</label>
+                      <label class="block text-slate-700 text-2xl pt-1">₹110.00</label>
+                      <label class="block text-slate-700 text-xs pt-1">Price + Packaging + GST</label>
+                    </div>
+                    <div class="border-t border-gray-300 sm:col-span-6 mt-2"></div>
+<!--                     <div class="flex justify-stretch sm:col-span-6 mt-2">
+                    </div>
+                    <div class="flex md:pt-2 justify-stretch sm:col-span-6 ">
+                      
+                    </div> -->
+                    
+                  </div>
+                </mat-expansion-panel>
+                <mat-expansion-panel class="mat-elevation-z0 bg-transparent" [expanded]="true">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      <label class="block">
+                        <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-lg font-medium leading-6 text-slate-800">
+                          Variant of this item
+                        </span>
+                      </label>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <div class="justify-stretch md:col-span-3">
+                    <p class="text-zinc-400 text-xs tracking-wide">
+                      You can create different variations like quantity, size, base/crust, etc.
+                      Customer will select exactly one of the variations.
+                    </p>
+                    <div class="text-sm text-sky-600 mb-3">
+                      What's this<fa-icon [icon]="['fas', 'question-circle']" class="text-sm align-middle ml-2 mr-4"></fa-icon>
+                    </div>
+                    <!-- <label class="inline-block text-sm font-medium leading-6 text-slate-800">Variant of this item </label><span class="inline-block text-red-500 text-2xl pl-2">*</span> -->
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
+                    <div class=" sm:col-span-3 bg-green-50 h-20 border p-6 max-w-sm shadow-xs rounded-sm flex items-center space-x-4 hover:cursor-pointer hover:shadow-md">
+                      <div class="shrink-0">
+                        <fa-icon [icon]="['fas', 'cubes-stacked']" class="text-4xl text-slate-500"></fa-icon>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-700">Quantity</div>
+                        <p class="text-slate-500 text-xs">Quantity variations like - Small, medium, large etc.</p>
+                      </div>
+                    </div>
+                    <div class=" sm:col-span-3 bg-sky-100 h-20 border p-6 max-w-sm shadow-xs rounded-sm flex items-center space-x-4 hover:cursor-pointer hover:shadow-md">
+                      <div class="shrink-0">
+                        <fa-icon [icon]="['fas', 'mug-hot']" class="text-4xl text-slate-500"></fa-icon>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-700">Preparation type</div>
+                        <p class="text-slate-500 text-xs">Item preparation style, eg- Halal, non-Halal etc.</p>
+                      </div>
+                    </div>
+                    <div class=" sm:col-span-3 bg-indigo-100 h-20 border p-6 max-w-sm shadow-xs flex items-center space-x-4 hover:cursor-pointer hover:shadow-md">
+                      <div class="shrink-0">
+                        <fa-icon [icon]="['fas', 'chart-pie']" class="text-4xl text-slate-500"></fa-icon>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-700">Size</div>
+                        <p class="text-slate-500 text-xs">Different sizes of an item, eg- bread size, pizza-size -6", 12" etc.</p>
+                      </div>
+                    </div>
+                    <div class=" sm:col-span-3 bg-rose-100 h-20 border  p-6 max-w-sm shadow-xs flex items-center space-x-4 hover:cursor-pointer hover:shadow-md">
+                      <div class="shrink-0">
+                        <fa-icon [icon]="['fas', 'cookie-bite']" class="text-4xl text-slate-500"></fa-icon>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-700">Base</div>
+                        <p class="text-slate-500 text-xs">Item's base type, eg- wheat bread, multi-grain bread, etc.</p>
+                      </div>
+                    </div>
+                    <div class=" sm:col-span-3 bg-orange-100 h-20 border p-6 max-w-sm shadow-xs flex items-center space-x-4 hover:cursor-pointer hover:shadow-md">
+                      <div class="shrink-0">
+                        <fa-icon [icon]="['fas', 'bowl-rice']" class="text-4xl text-slate-500"></fa-icon>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-700">Rice</div>
+                        <p class="text-slate-500 text-xs">Choice of items's rice selection.</p>
+                      </div>
+                    </div>
+                    
+                    <div (click)="toggleSlideover('slideovercontainer')" class=" sm:col-span-3 bg-gray-100 border h-20 p-6 max-w-sm shadow-xs flex items-center space-x-4 hover:cursor-pointer hover:shadow-md">
+                      <div class="shrink-0">
+                        <fa-icon [icon]="['fas', 'plus']" class="text-5xl text-slate-500"></fa-icon>
+                      </div>
+                      <div>
+                        <div class="text-sm font-medium text-gray-700">Make your own</div>
+                        <p class="text-slate-500 text-xs">Define your own variation, if you can't find a template above.</p>
+                      </div>
+                    </div>
+                    <div id="slideovercontainer" class="absolute invisible  inset-0 w-full">
+
+                      <div id="slideover-bg" class="absolute  duration-500 ease-out transition-all inset-0 w-full h-full bg-gray-900 opacity-50"></div>
+                      <!-- <section id="slideover" class="border bg-red-200 absolute transition-all duration-500 h-3/2 right-0 top-0 z-10 hover:right-0">
+                        <p class="h-screen grid place-items-center w-64">sidebar</p>
+                      </section> -->
+                      <!-- <div  class="w-full h-6 bg-green-100 text-gray-600 flex items-left justify-start top-0 left-0 ml-5 mt-5">
+                      </div> -->
+                      <div id="slideover" class="absolute duration-700 ease-out transition-all bg-gray-100 hover:shadow-md right-0 top-0 w-full h-full z-10 translate-x-full">
+                        <div class="w-full flex h-12 bg-gray-300 text-slate-600 px-2 py-3">
+                          <svg xmlns="http://www.w3.org/2000/svg" (click)="toggleSlideover('slideovercontainer')" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5  cursor-pointer hover:text-slate-900">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                          </svg>
+                          <div class="ml-2 text-base font-medium ">Make your own</div>
+                        </div>
+                        
+                        <div class="bg-zinc-100 h-full overflow-y-auto border ">
+<!--                           <div class="h-[700px] "> -->
+                            <form class="space-y-6" action="#" method="POST">
+                              <div class="mt-5 mx-2 sm:mx-5 ">
+                                <label for="title" class="block text-sm font-medium leading-6 text-gray-700">Title of the variant group</label>
+                                <div class="mt-1">
+                                  <input id="title" name="title" type="text" autocomplete="title" required class="block w-56 font-semibold tracking-wide rounded bg-transparent border-0 px-2 py-1.5 text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 capitalize" value="sizes" />
+                                </div>
+                                <div class="mt-8 sm:mt-12">
+                                  <label for="variant" class="block text-sm font-medium leading-6 text-gray-700">Add variant options</label>
+                                  <!-- 1st option -->
+                                  <div class="flex border-t border-gray-400 mt-px pt-4">
+                                    <div class="flex flex-wrap">
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <div class="flex items-center gap-x-3">
+                                          <input id="option-name" name="option-name" type="radio" checked="true" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600">
+                                          <input class="appearance-none block w-full bg-transparent text-gray-700 border-b border-gray-300 py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-gray-200 capitalize" id="grid-first-name" type="text" placeholder="Option name" value="full">
+                                        </div>
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <div class="relative inline-block text-left">
+                                          <div>
+                                            <button type="button" class="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-thin text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" id="menu-button" aria-expanded="true" aria-haspopup="true">
+                                              Veg
+                                              <svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                              </svg>
+                                            </button>
+                                          </div>
+                                        
+                                          <!--
+                                            Dropdown menu, show/hide based on menu state.
+                                        
+                                            Entering: "transition ease-out duration-100"
+                                              From: "transform opacity-0 scale-95"
+                                              To: "transform opacity-100 scale-100"
+                                            Leaving: "transition ease-in duration-75"
+                                              From: "transform opacity-100 scale-100"
+                                              To: "transform opacity-0 scale-95"
+                                          -->
+                                          <!-- <div class="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
+                                            <div class="py-1" role="none">
+                                              
+                                              <a href="#" class="text-gray-700 block px-4 py-2 font-thin text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Non-Veg</a>
+                                              <a href="#" class="text-gray-700 block px-4 py-2 font-thin text-sm" role="menuitem" tabindex="-1" id="menu-item-1">Jain</a>
+                                              <a href="#" class="text-gray-700 block px-4 py-2 font-thin text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Vegan</a>
+                                            </div>
+                                          </div> -->
+                                          <!-- <form method="POST" action="#" role="none">
+                                            <button type="submit" class="text-gray-700 block w-full px-4 py-2 text-left text-sm" role="menuitem" tabindex="-1" id="menu-item-3">Continental</button>
+                                          </form> -->
+                                        </div>
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <label for="title" class="block text-sm font-thin leading-6 text-gray-500">Item Price</label>
+                                        ₹100.00 +
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <label for="title" class="block text-sm font-thin leading-6 text-gray-500">Additional Price</label>
+                                        <input class="appearance-none block w-full bg-transparent text-gray-700 border border-gray-300 py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-gray-200" id="grid-first-name" type="text" placeholder="₹" value="₹10">
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <label for="title" class="block text-sm font-thin leading-6 text-gray-500">Final Price</label>
+                                        = <span class="ml-2">₹110.00</span>
+                                      </div>
+                                      <div class="text-gray-700 capitalize right-0 mt-5 mb-1">(Default option)</div>
+                                    </div>
+                                    
+                                  </div>
+                                  <!-- 2nd option -->
+                                  <div class="border-t border-dashed border-gray-400 mt-px pt-4">
+                                    <div class="flex flex-wrap">
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <div class="flex items-center gap-x-3">
+                                          <input id="option-name" name="option-name" type="radio" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600">
+                                          <input class="appearance-none block w-full bg-transparent text-gray-700 border-b border-gray-300 py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-gray-200 capitalize" id="grid-first-name" type="text" placeholder="Option name" value="half">
+                                        </div>
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <div class="relative inline-block text-left">
+                                          <div>
+                                            <button type="button" class="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-thin text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" id="menu-button" aria-expanded="true" aria-haspopup="true">
+                                              Veg
+                                              <svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                              </svg>
+                                            </button>
+                                          </div>
+                                        
+                                          <!--
+                                            Dropdown menu, show/hide based on menu state.
+                                        
+                                            Entering: "transition ease-out duration-100"
+                                              From: "transform opacity-0 scale-95"
+                                              To: "transform opacity-100 scale-100"
+                                            Leaving: "transition ease-in duration-75"
+                                              From: "transform opacity-100 scale-100"
+                                              To: "transform opacity-0 scale-95"
+                                          -->
+                                          <!-- <div class="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
+                                            <div class="py-1" role="none">
+                                              
+                                              <a href="#" class="text-gray-700 block px-4 py-2 font-thin text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Non-Veg</a>
+                                              <a href="#" class="text-gray-700 block px-4 py-2 font-thin text-sm" role="menuitem" tabindex="-1" id="menu-item-1">Jain</a>
+                                              <a href="#" class="text-gray-700 block px-4 py-2 font-thin text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Vegan</a>
+                                            </div>
+                                          </div> -->
+                                          <!-- <form method="POST" action="#" role="none">
+                                            <button type="submit" class="text-gray-700 block w-full px-4 py-2 text-left text-sm" role="menuitem" tabindex="-1" id="menu-item-3">Continental</button>
+                                          </form> -->
+                                        </div>
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <label for="title" class="block text-sm font-thin leading-6 text-gray-500">Item Price</label>
+                                        ₹100.00 +
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <label for="title" class="block text-sm font-thin leading-6 text-gray-500">Additional Price</label>
+                                        <input class="appearance-none block w-full bg-transparent text-gray-700 border border-gray-300 py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-gray-200" id="grid-first-name" type="text" placeholder="₹">
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <label for="title" class="block text-sm font-thin leading-6 text-gray-500">Final Price</label>
+                                        = ₹100.00
+                                      </div>
+                                    </div>
+                                    <div class="text-sky-700 tracking-wide font-semibold text-xs absolute bottom-3 right-3 pt-5 uppercase">remove</div>
+                                    
+                                  </div>
+                                  <!-- 3rd option -->
+                                  <div class="border-t border-dashed border-gray-400 mt-px pt-4">
+                                    <div class="flex flex-wrap">
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <div class="flex items-center gap-x-3">
+                                          <input id="push-everything" name="option-name" type="radio" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600">
+                                          <input class="appearance-none block w-full bg-transparent text-gray-700 border-b border-gray-300 py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-gray-200" id="grid-first-name" type="text" placeholder="Option name">
+                                        </div>
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <div class="relative inline-block text-left">
+                                          <div>
+                                            <button type="button" class="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-thin text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" id="menu-button" aria-expanded="true" aria-haspopup="true">
+                                              Veg
+                                              <svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                              </svg>
+                                            </button>
+                                          </div>
+                                        
+                                          <!--
+                                            Dropdown menu, show/hide based on menu state.
+                                        
+                                            Entering: "transition ease-out duration-100"
+                                              From: "transform opacity-0 scale-95"
+                                              To: "transform opacity-100 scale-100"
+                                            Leaving: "transition ease-in duration-75"
+                                              From: "transform opacity-100 scale-100"
+                                              To: "transform opacity-0 scale-95"
+                                          -->
+                                          <!-- <div class="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
+                                            <div class="py-1" role="none">
+                                              
+                                              <a href="#" class="text-gray-700 block px-4 py-2 font-thin text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Non-Veg</a>
+                                              <a href="#" class="text-gray-700 block px-4 py-2 font-thin text-sm" role="menuitem" tabindex="-1" id="menu-item-1">Jain</a>
+                                              <a href="#" class="text-gray-700 block px-4 py-2 font-thin text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Vegan</a>
+                                            </div>
+                                          </div> -->
+                                          <!-- <form method="POST" action="#" role="none">
+                                            <button type="submit" class="text-gray-700 block w-full px-4 py-2 text-left text-sm" role="menuitem" tabindex="-1" id="menu-item-3">Continental</button>
+                                          </form> -->
+                                        </div>
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <label for="title" class="block text-sm font-thin leading-6 text-gray-500">Item Price</label>
+                                        ₹100.00 +
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <label for="title" class="block text-sm font-thin leading-6 text-gray-500">Additional Price</label>
+                                        <input class="appearance-none block w-full bg-transparent text-gray-700 border border-gray-300 py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-gray-200" id="grid-first-name" type="text" placeholder="₹">
+                                      </div>
+                                      <div class="ml-0 sm:w-full md:w-1/5 px-3 mb-6 md:mb-0">
+                                        <label for="title" class="block text-sm font-thin leading-6 text-gray-500">Final Price</label>
+                                        = ₹100.00
+                                      </div>
+                                    </div>
+                                      
+                                  </div>
+                                  <div class="border-t border-dashed border-gray-400 mt-px pt-6 pb-10"></div>
+                                </div>
+                              </div>
+                            </form>
+                            <div class="px-4 py-3 w-full bottom-0 absolute sm:flex sm:flex-row-reverse  sm:px-6 shadow-[0_-20px_15px_-20px_rgba(0,0,0,0.3)] bg-zinc-100">
+                              <button type="button" class="inline-flex w-full justify-center rounded-md bg-orange-400 px-2 py-2 text-xs text-white shadow-sm hover:bg-green-500 sm:ml-3 sm:w-auto font-medium uppercase tracking-wide">create variant group</button>
+                              <button type="button" (click)="toggleSlideover('slideovercontainer')" class="w-full mt-3 inline-flex justify-center rounded-md bg-white px-2 py-2 text-xs font-medium text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:ml-3 sm:w-auto uppercase tracking-wide">Cancel</button>
+                              
+                            </div>
+                          <!-- </div> -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </mat-expansion-panel>
+                <mat-expansion-panel class="mat-elevation-z0 bg-transparent" [expanded]="true">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      <label class="block">
+                        <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-lg font-medium leading-6 text-slate-800">
+                          Add-on groups for this item
+                        </span>
+                      </label>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <div class="justify-stretch md:col-span-3">
+                    <p class="text-zinc-400 text-xs tracking-wide">
+                      You can offer customization options like toppings, extras, addons for customer. You can also define if customer selection of these options is optional or mandatory.
+                    </p>
+                    <div class="text-sm text-sky-600 mb-3">
+                      What's this<fa-icon [icon]="['fas', 'question-circle']" class="text-sm align-middle ml-2 mr-4"></fa-icon>
+                    </div>
+                    <!-- <label class="inline-block text-sm font-medium leading-6 text-slate-800">Variant of this item </label><span class="inline-block text-red-500 text-2xl pl-2">*</span> -->
+                    <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-10  sm:grid-cols-2 lg:grid-cols-2 xl:gap-x-4">
+                      <div class="group relative">
+                        <div class="aspect-h-1 aspect-w-1 w-full overflow-hidden bg-slate-50 hover:bg-slate-100 lg:aspect-none  lg:h-60 border"><!-- group-hover:opacity-75 -->
+                          <div class="p-5 flex justify-between">
+                            <div>
+  
+                              <div class="text-sm font-semibold text-gray-900 capitalize">Non veg toppings</div>
+                              <div class="text-xs text-gray-500">Optional | Max 3 selections</div>
+                              <div class="p-3">
+                                <ul>
+                                  <li>
+                                    <div class="flex items-center text-gray-500 hover:text-gray-700 px-2 py-0.5">
+                                      <img src="../../../assets/non-veg.jpeg" alt="" class="bg-white h-3 w-3 flex-shrink-0">
+  
+                                      <span class=" text-sm font-normal ml-1 block truncate">Ex. Cheese ₹35.00</span>
+                                    </div>
+                                  </li>
+                                  <li>
+                                    <div class="flex items-center text-gray-500 hover:text-gray-700 px-2 py-0.5">
+                                      <img src="../../../assets/non-veg.jpeg" alt="" class="bg-white h-3 w-3 flex-shrink-0">
+  
+                                      <span class=" text-sm font-normal ml-1 block truncate">Black Olives ₹20.00</span>
+                                    </div>
+                                  </li>
+                                  <li>
+                                    <div class="flex items-center text-gray-500 hover:text-gray-700 px-2 py-0.5">
+                                      <img src="../../../assets/non-veg.jpeg" alt="" class="bg-white h-3 w-3 flex-shrink-0">
+  
+                                      <span class=" text-sm font-normal ml-1 block truncate">Jalapenos ₹10.00</span>
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                            <fa-icon [icon]="['far', 'edit']" class="absolute text-sm right-4 hover:font-semibold"></fa-icon>
+                          </div>
+                        </div>
+                        <div class="text-sky-700 tracking-wide font-semibold text-xs absolute bottom-3 right-3 uppercase">remove</div>
+                      </div>
+                      <div class="group relative">
+                        <div class="aspect-h-1 aspect-w-1 w-full overflow-hidden  bg-teal-50 hover:bg-teal-100 lg:aspect-none  lg:h-60 border"><!-- group-hover:opacity-75 -->
+                          <div class="p-5 flex justify-between">
+                            <div>
+  
+                              <div class="text-sm font-semibold text-gray-900 capitalize">veg toppings</div>
+                              <div class="text-xs text-gray-500">Optional | Max 2 selections</div>
+                              <div class="p-3">
+                                <ul>
+                                  <li>
+                                    <div class="flex items-center text-gray-500 hover:text-gray-700 px-2 py-0.5">
+                                      <img src="../../../assets/veg-2.webp" alt="" class="bg-white h-3 w-3 flex-shrink-0">
+  
+                                      <span class=" text-sm font-normal ml-1 block truncate">Ex. Cheese ₹35.00</span>
+                                    </div>
+                                  </li>
+                                  <li>
+                                    <div class="flex items-center text-gray-500 hover:text-gray-700 px-2 py-0.5">
+                                      <img src="../../../assets/veg-2.webp" alt="" class="bg-white h-3 w-3 flex-shrink-0">
+  
+                                      <span class=" text-sm font-normal ml-1 block truncate">Black Olives ₹20.00</span>
+                                    </div>
+                                  </li>
+                                  <li>
+                                    <div class="flex items-center text-gray-500 hover:text-gray-700 px-2 py-0.5">
+                                      <img src="../../../assets/veg-2.webp" alt="" class="bg-white h-3 w-3 flex-shrink-0">
+  
+                                      <span class=" text-sm font-normal ml-1 block truncate">Jalapenos ₹10.00</span>
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                            <fa-icon [icon]="['far', 'edit']" class="absolute text-sm right-4 hover:font-semibold"></fa-icon>
+                          </div>
+                        </div>
+                        <div class="text-sky-700 tracking-wide font-semibold text-xs absolute bottom-3 right-3 uppercase">remove</div>
+                        
+                      </div>
+                      
+                    </div>
+                    
+                    <button class="shadow-sm border text-xs lg:text-sm text-amber-500 font-semibold px-5 py-2 uppercase mt-5 tracking-wide hover:bg-orange-400 hover:text-white"> add add-on groups</button>
+                  </div>
+                  
+
+                  
+                  
+                  <!-- <ul class="sm:px-8 sm:pt-6 sm:pb-8 xl:px-8 xl:pt-6 xl:pb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4 text-sm leading-6">
+                    <li class="bg-lime-50 border px-5">
+                      <dl class="grid sm:block lg:grid xl:block grid-cols-2 grid-rows-2 items-center">
+                        <div>
+                          <dt class="sr-only">Title</dt>
+                          <dd class=" font-semibold text-slate-700 capitalize">
+                            non veg toppings
+                          </dd>
+                        </div>
+                      </dl>
+                    </li>
+                    
+
+                  </ul> -->
+                  <!-- <div class="box-border md:box-content h-64 w-full sm:w-1/2 p-4 border ...">
+                    
+                  </div>
+                  <div class="box-border md:box-content h-64 w-full sm:w-1/2 p-4 border-4 ...">
+                    
+                  </div> -->
+                </mat-expansion-panel>
+                <mat-expansion-panel class="mat-elevation-z0 bg-transparent" [expanded]="true">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      <label class="block">
+                        <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-lg font-medium leading-6 text-slate-800">
+                          Item image
+                        </span>
+                      </label>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <div class="justify-stretch md:col-span-3">
+                    <p class="text-zinc-400 text-xs tracking-wide">
+                      Select a good quality image of this item.
+                    </p>
+                    <div class=" text-xs text-zinc-500 w-full bg-orange-200 border lg:w-9/12 lg:text-sm text-center py-2"> Adding images of an item results in upto 3-5% more orders</div>
+                    <div class="flex py-5 items-center justify-center aspect-h-1 aspect-w-1 w-full overflow-hidden bg-indigo-50 hover:bg-slate-100 lg:aspect-none lg:h-60 border mt-3">
+                      <div class="text-center">
+                        <fa-icon [icon]="['fas', 'cloud-arrow-up']" class="lg:text-4xl text-blue-300"></fa-icon>
+                        <div class="flex text-sm leading-6 text-gray-600">
+                          <label for="file-upload" class="relative cursor-pointer rounded-md font-semibold text-blue-300 focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2 hover:text-blue-600">
+                            <span>Upload a file</span>
+                            <input id="file-upload" name="file-upload" type="file" class="sr-only">
+                          </label>
+                          <p class="pl-1">or drag and drop</p>
+                        </div>
+                        <p class="text-xs leading-3 text-gray-600">PNG, JPG, GIF up to 10MB</p>
+                      </div>
+                    </div>
+                    <div class="mx-auto  mt-3 px-6 py-4 lg:px-8 bg-rose-50 ">
+
+                      <dl class="grid grid-cols-1 gap-x-8 gap-y-8 text-center lg:grid-cols-3">
+                        <div class="mx-auto flex max-w-xs flex-col gap-y-1">
+                          <dd class="order-first text-xs tracking-tight text-gray-500 uppercase">formats</dd>
+                          <dt class="text-sm font-semibold leading-7 text-gray-600">JPG, PNG</dt>
+                        </div>
+                        <div class="mx-auto flex max-w-xs flex-col gap-y-1">
+                          <dd class="order-first text-xs tracking-tight text-gray-500 uppercase">dimensions</dd>
+                          <dt class="text-sm font-semibold leading-7 text-gray-600">133 px &times; 133 px</dt>
+                        </div>
+                        <div class="mx-auto flex max-w-xs flex-col gap-y-1">
+                          <dd class="order-first text-xs tracking-tight text-gray-500 uppercase">max size</dd>
+                          <dt class="text-sm font-semibold leading-7 text-gray-600">10 MB</dt>
+                        </div>
+                      </dl>
+                      
+                      <p class="text-zinc-500 tracking-wider text-center py-1">
+                        Quantity should be same as you serve for dine-in customers
+                      </p>
+                    </div>
+                    <!-- <div class="grid grid-cols-6 gap-4 mt-3">
+                      <div class="text-center col-span-2 uppercase">01</div>
+                      <div class="text-center col-span-2">02</div>
+                      <div class="text-center col-span-2">03</div>
+                    </div> -->
+                  </div>
+                  <div class="border-t border-gray-300 sm:col-span-6 mt-3"></div>
+                </mat-expansion-panel>
+                <mat-expansion-panel class="mat-elevation-z0 bg-transparent" [expanded]="true">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      <label class="block">
+                        <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-lg font-medium leading-6 text-slate-800">
+                          Item timings
+                        </span>
+                      </label>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <div class="justify-stretch md:col-span-3">
+                    <p class="text-zinc-400 text-xs tracking-wide">
+                      Please specify the timings, when the item will be available at your restaurant.
+                    </p>
+                    <p class="text-orange-500 text-xs">
+                      <fa-icon [icon]="['fas', 'circle-info']" class=" text-sm mr-1 "></fa-icon>Each day can have only maximum of 3 timeslots.
+                    </p>
+
+                    <div>
+                      <fieldset>
+                        <!-- <legend class="text-sm font-semibold leading-6 text-gray-900">Push Notifications</legend>
+                        <p class="mt-1 text-sm leading-6 text-gray-600">These are delivered via SMS to your mobile phone.</p> -->
+                        <div class="mt-3 space-y-3">
+                          <div class="flex items-center gap-x-3">
+                            <input id="all-times" name="all-times" type="radio" [value]="0" [(ngModel)]="time" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600" [checked]="isChecked">
+                            Item is available at<label for="all-times" class="block text-sm font-medium leading-6 text-gray-900">all times when kitchen / restaurant is open</label>
+                          </div>
+                          <div class="flex items-center gap-x-3">
+                            <input id="same-time" name="same-time" type="radio" [value]="1" [(ngModel)]="time" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600"  [checked]="isChecked">
+                            Item is available at<label for="same-time" class="block text-sm font-medium leading-6 text-gray-900">same time for all days of the week</label>
+                          </div>
+                          
+                          <div *ngIf="time == 1" class="grid grid-cols-1  md:grid-cols-[90px_auto_auto_auto_auto] sm:w-3/4 sm:ml-4 text-xs">
+                            <div class="group relative">
+
+                              <div class="bg-indigo-50 px-2 py-2 uppercase">days</div>
+                              <div class="flex bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">all days</div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-indigo-50 px-2 py-2 uppercase">start time</div>
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-indigo-50 px-2 py-2 uppercase">end time</div>
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-indigo-50 px-2 py-2 uppercase">start time</div>
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-indigo-50 px-2 py-2 uppercase">end time</div>
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                          </div>
+                          <div class="flex items-center gap-x-3">
+                            <input id="diff-time" name="diffTime" type="radio" [value]="2" [(ngModel)]="time" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600" [checked]="isChecked">
+                            Item is available at<label for="diff-time" class="block text-sm font-medium leading-6 text-gray-900">different times during different days of the week</label>
+                          </div>
+                          <div *ngIf="time == 2" class="grid grid-cols-1  md:grid-cols-[90px_auto_auto_auto_auto] sm:w-3/4 sm:ml-4 text-xs">
+                            <div class="group relative">
+                              <div class="bg-indigo-50 px-2 py-2 capitalize">days</div>
+                              <div class="flex bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">monday</div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-indigo-50 px-2 py-2 capitalize">start time</div>
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-indigo-50 px-2 py-2 capitalize">end time</div>
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-indigo-50 px-2 py-2 capitalize">start time</div>
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-indigo-50 px-2 py-2 capitalize">end time</div>
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <!-- 2nd row -->
+                            <div class="group relative">
+                              <div class="flex bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize">tuesday</div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <!-- 3rd row -->
+                            <div class="group relative">
+                              <div class="flex bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">wednesday</div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <!-- 4th row -->
+                            <div class="group relative">
+                              <div class="flex bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize">thursday</div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <!-- 5th row -->
+                            <div class="group relative">
+                              <div class="flex bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">friday</div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <!-- 6th row -->
+                            <div class="group relative">
+                              <div class="flex bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize">saturday</div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-white h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <!-- 7th row -->
+                            <div class="group relative">
+                              <div class="flex bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">sunday</div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize"><input type="time" class="border w-32 px-2 py-2 mr-2"></div>
+                            </div>
+                            <div class="group relative">
+                              <div class="bg-zinc-100 h-16 px-2 py-2 sm:py-4 items-center capitalize">
+                                <input type="time" class="border w-32 px-2 py-2 mr-2">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                  </div>
+                </mat-expansion-panel>
+              </mat-accordion>
+              
+  
+              
+            </div>
+            <!-- <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
+  
+              <div class="sm:col-span-2 sm:col-start-1">
+                <label for="price" class="block">
+                  <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-xs font-light leading-6 text-slate-800 uppercase">
+                    price
+                  </span>
+                </label>
+                
+                <div class="mt-0">
+                  <input type="text" name="price" id="price" class="block w-full bg-transparent rounded-md border-0 py-1.5 pl-2 text-slate-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none sm:text-sm sm:leading-6" value="₹20.00">
+                </div>
+                <label class="text-zinc-400 text-xs">
+                  Excluding all taxes
+                </label>
+              </div>
+      
+              <div class="sm:col-span-2">
+                <label for="packaging" class="block">
+                  <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-xs font-light leading-6 text-slate-800 uppercase">
+                    packaging
+                  </span>
+                </label>
+                <div class="mt-0">
+                  <input type="text" name="packaging" id="packaging" autocomplete="address-level1" class="block w-full bg-transparent rounded-md border-0 py-1.5 pl-2 text-slate-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none sm:text-sm sm:leading-6" value="₹5.00">
+                </div>
+                <label class="text-zinc-400 text-xs">
+                  Excluding all taxes
+                </label>
+              </div>
+      
+              <div class="sm:col-span-2">
+                <label for="gst" class="block">
+                  <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-xs font-light leading-6 text-slate-800 uppercase">
+                    gst
+                  </span>
+                </label>
+                <button type="button"
+                    class="inline-flex w-full justify-left gap-x-1.5 rounded-md bg-transparent pl-2 py-2 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-200 hover:bg-gray-50"
+                    id="menu-button" aria-expanded="true" aria-haspopup="true">
+                    5%
+                    <svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd"
+                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                        clip-rule="evenodd" />
+                    </svg>
+                  </button>
+              </div>
+              <div class="sm:col-span-6 bg-slate-300 h-24 pl-4 pt-2 pb-2">
+                <label class="block text-slate-700 text-sm">Final Price</label>
+                <label class="block text-slate-700 text-2xl pt-1">₹26.00</label>
+                <label class="block text-slate-700 text-xs pt-1">Price + Packaging + GST</label>
+              </div>
+              <div class="border-t border-gray-300 sm:col-span-6 mt-2"></div>
+              <div class="flex justify-stretch sm:col-span-6 mt-2">
+              </div>
+              <div class="flex md:pt-2 justify-stretch sm:col-span-6 ">
+                <label class="block">
+                  <span class=" after:content-['*'] after:ml-0.5 after:text-red-500 text-lg font-medium leading-6 text-slate-800 capitalize">
+                    variant of this item
+                  </span>
+                </label>
+                
+              </div>
+              <div class="justify-stretch sm:col-span-6">
+                <p class="text-zinc-400 text-xs tracking-wide">
+                  You can create different variations like quantity, size, base/crust, etc.
+                  Customer will select exactly one of the variations.
+                </p>
+                
+              </div>
+            </div> -->
+          </form>
+        </div>
+      </div>
+      <!-- <div class="w-full fixed bottom-0">
+
+      </div> -->
+      <div class="px-4 py-4 sm:flex sm:flex-row-reverse sm:px-6 shadow-[0_-20px_15px_-20px_rgba(0,0,0,0.3)] bg-zinc-100">
+        <button type="button" class="btn-save uppercase">save item</button>
+        <button type="button" class="w-full mt-3 inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:ml-3 sm:w-auto uppercase tracking-wide">Cancel</button>
+        <button type="button" (click)="openModal('modalDelete','item')" class=" w-full mt-3 inline-flex justify-center rounded-md  px-3 py-2 text-sm font-medium text-gray-700 hover:shadow-sm hover:ring-1 hover:ring-inset hover:ring-gray-300 hover:text-red-600 sm:mt-0 sm:w-auto uppercase tracking-wide">delete item</button>
+        <!-- <button type="button" class="mt-3  px-3 py-2 w-full justify-center text-sm font-semibold text-gray-900 hover:text-red-600 hover:shadow-sm hover:ring-1 hover:ring-inset ring-gray-300 sm:mt-0  hover:font-bold hover:rounded-md uppercase">delete item</button> -->
+        <!-- <button type="button" class="mt-3 inline-flex w-full justify-end rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto">Delete</button> -->
+      </div>
+      <!-- <div  class="px-4 py-3 w-full sm:flex sm:flex-row-reverse sm:px-6 shadow-[0_-20px_15px_-20px_rgba(0,0,0,0.3)] bg-zinc-100">
+        <button type="button" class=" py-2 justify-center rounded-md m-3 text-sm font-semibold text-gray-900 hover:text-red-600 hover:shadow-sm px-3 hover:ring-1 hover:ring-inset ring-gray-300  hover:font-bold uppercase">delete item</button>
+        <button type="button" class="px-3 py-2 justify-center rounded-md m-3 bg-white text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 uppercase">cancel</button>
+        <button type="button" class="btn-save m-3 uppercase">save item</button>
+        
+      
+      </div> -->
+      
+    </div>
+
+    
+    
+
+
+  </div>
+  
+</div>
+
+<div id="modal" class="relative z-10 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+  <!--
+    Background backdrop, show/hide based on modal state.
+
+    Entering: "ease-out duration-300"
+      From: "opacity-0"
+      To: "opacity-100"
+    Leaving: "ease-in duration-200"
+      From: "opacity-100"
+      To: "opacity-0"
+  -->
+  <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+
+  <div class="fixed inset-0 z-10 overflow-y-auto">
+    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+      <!--
+        Modal panel, show/hide based on modal state.
+
+        Entering: "ease-out duration-300"
+          From: "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+          To: "opacity-100 translate-y-0 sm:scale-100"
+        Leaving: "ease-in duration-200"
+          From: "opacity-100 translate-y-0 sm:scale-100"
+          To: "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+      -->
+      <div class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
+        <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+          <div class="sm:flex sm:items-start">
+            <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+              <fa-icon [icon]="['fas', 'bowl-food']" class="text-2xl text-red-500"></fa-icon>
+              <!-- <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+              </svg> -->
+            </div>
+            <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
+              <h3 class="text-base font-semibold leading-6 text-gray-900" id="modal-title">Category Name</h3>
+              <div class="mt-2">
+
+                <input type="text" name="price" id="price" class="block w-full sm:w-64 bg-transparent rounded-md border-0 py-1.5 pl-2 text-slate-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none sm:text-sm sm:leading-6" value="Pizza ">
+                <!-- <p class="text-sm text-gray-500">Are you sure you want to deactivate your account? All of your data will be permanently removed. This action cannot be undone.</p> -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+          <button type="button" class="btn-save uppercase">save</button>
+          <button type="button" (click)="closeModal('modal')" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-normal text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto uppercase tracking-wider">cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modalDelete" class="relative z-10 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+  <!--
+    Background backdrop, show/hide based on modal state.
+
+    Entering: "ease-out duration-300"
+      From: "opacity-0"
+      To: "opacity-100"
+    Leaving: "ease-in duration-200"
+      From: "opacity-100"
+      To: "opacity-0"
+  -->
+  <div class="fixed inset-0 bg-gray-800 bg-opacity-75 transition-opacity"></div>
+
+  <div class="fixed inset-0 z-10 overflow-y-auto">
+    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+      <!--
+        Modal panel, show/hide based on modal state.
+
+        Entering: "ease-out duration-300"
+          From: "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+          To: "opacity-100 translate-y-0 sm:scale-100"
+        Leaving: "ease-in duration-200"
+          From: "opacity-100 translate-y-0 sm:scale-100"
+          To: "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+      -->
+      <div class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
+        <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+          <div class="sm:flex sm:items-start">
+            <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+              <!-- <fa-icon [icon]="['fas', 'bowl-food']" class="text-2xl text-red-500"></fa-icon> -->
+              <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+              </svg>
+            </div>
+            <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
+              <h3 class="text-base font-bold leading-6 text-gray-900" id="modal-title">Are you sure you want to delete this {{placeholderText}}?</h3>
+              <div class="mt-2">
+
+                <!-- <input type="text" name="price" id="price" class="block w-full sm:w-64 bg-transparent rounded-md border-0 py-1.5 pl-2 text-slate-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none sm:text-sm sm:leading-6" value="Pizza "> -->
+                <p class="text-sm text-gray-500">This  {{placeholderText}} will be permanently deleted from  your menu.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+          <button type="button" class="btn-delete uppercase">confirm</button>
+          <button type="button" (click)="closeModal('modalDelete')" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-normal text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto uppercase tracking-wider">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <p class="text-xs font-bold underline text-center">
+    Hello World!
+</p>
+<div class="text-center">
+    <mat-slide-toggle >Toggle me!</mat-slide-toggle>
+</div> -->
+<!-- <button class="py-2 px-3 m-2 bg-blue-500 hover:bg-yellow-500 hover:text-black rounded-md text-white">Tailwind Button!</button> -->
+
+<!--     <div class="md:flex  pt-10">
+    
+        <div class="bg-slate-100 dark:bg-slate-600 dark:text-gray-50 max-w rounded-xl shadow-lg flex font-sans">
+            <div class="md:shrink-0 w-48 relative">
+              <img src="https://images.pexels.com/photos/1124468/pexels-photo-1124468.jpeg?cs=srgb&dl=pexels-aman-jakhar-1124468.jpg&fm=jpg" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            </div>
+            <form class="flex-auto p-6">
+              <div class="flex flex-wrap">
+                <h1 class="flex-auto text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  Classic Utility Jacket
+                </h1>
+                <div class="text-lg font-semibold text-slate-500 dark:text-slate-300">
+                  ₹3110.00
+                </div>
+                <div class="w-full flex-none text-sm font-medium text-slate-700 dark:text-slate-400 mt-2">
+                  In stock
+                </div>
+              </div>
+              <div class="flex items-baseline mt-4 mb-6 pb-6 border-b border-slate-200">
+                <div class="space-x-2 flex text-sm">
+                  <label>
+                    <input class="sr-only peer" name="size" type="radio" value="xs" />
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center
+                     text-slate-700 dark:text-slate-300 peer-checked:font-semibold peer-checked:bg-slate-900 peer-checked:text-white
+                     hover:bg-yellow-500 dark:hover:bg-orange-400 hover:text-b4ack
+                     ">
+                      XS
+                    </div>
+                  </label>
+                  <label>
+                    <input class="sr-only peer" name="size" type="radio" value="s"  />
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center 
+                    text-slate-700 dark:text-slate-300 peer-checked:font-semibold peer-checked:bg-slate-900 peer-checked:text-white
+                    hover:bg-yellow-500 dark:hover:bg-orange-400 hover:text-b4ack
+                    ">
+                      S
+                    </div>
+                  </label>
+                  <label>
+                    <input class="sr-only peer/M" name="size" type="radio" value="m" checked />
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center 
+                    text-slate-700 peer-checked/M:font-semibold peer-checked/M:bg-slate-900 peer-checked/M:text-white
+                    hover:bg-yellow-500 dark:hover:bg-orange-400 hover:text-b4ack
+                    ">
+                      M
+                    </div>
+                  </label>
+                  <label>
+                    <input class="sr-only peer" name="size" type="radio" value="l" />
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center 
+                    text-slate-700 dark:text-slate-300 peer-checked:font-semibold peer-checked:bg-slate-900 peer-checked:text-white
+                    hover:bg-yellow-500 dark:hover:bg-orange-400 hover:text-b4ack
+                    ">
+                      L
+                    </div>
+                  </label>
+                  <label>
+                    <input class="sr-only peer" name="size" type="radio" value="xl" />
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center 
+                    text-slate-700 dark:text-slate-300 peer-checked:font-semibold peer-checked:bg-slate-900 peer-checked:text-white
+                    hover:bg-yellow-500 dark:hover:bg-orange-400 hover:text-b4ack
+                    ">
+                      XL
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <div class="flex space-x-4 mb-6 text-sm font-medium">
+                <div class="flex-auto flex space-x-4">
+                  <button class="h-10 px-6 font-semibold rounded-md bg-black text-white hover:bg-yellow-500 hover:text-slate-900 dark:hover:bg-orange-400 dark:hover:text-black" type="subm4t">
+                    Buy now
+                  </button>
+                  <button class="h-10 px-6 font-semibold rounded-md border border-slate-200 text-slate-900 dark:text-white hover:border-slate-600 dark:hover:border-orange-400 dark:hover:text-orange-400" type="button">
+                    Add to bag
+                  </button>
+                </div>
+                <button class="flex-none flex items-center justify-center w-9 h-9 rounded-md text-slate-300 border border-slate-200" type="button" aria-label="Like">
+                  <svg width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" />
+                  </svg>
+                </button>
+              </div>
+              <p class="text-sm text-slate-700 dark:text-slate-300">
+                Free shipping on all Indian orders.
+              </p>
+            </form>
+          </div>
+    </div>
+
+    <label class="block w-full pt-10">
+        <span class="after:content-['*'] after:mr-0.5 after:text-red-500 block text-sm font-medium text-slate-700">
+          Email
+        </span>
+        <input type="email" name="email" class="mt-1 px-3 py-2 bg-white border shadow-sm border-slate-300 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-sky-500 block w-full rounded-md sm:text-sm focus:ring-1" placeholder="you@example.com" />
+      </label>
+      
+      <div class="block pt-4 max-w-md">
+
+          <p class="first-line:uppercase first-line:tracking-widest
+      first-letter:text-7xl first-letter:font-bold first-letter:text-slate-900
+      first-letter:mr-3 first-letter:float-left text-gray-600 text-lg leading-relaxed font-serif
+    ">
+      Well, let me tell you something, funny boy. Y'know that little stamp, the one
+      that says "New York Public Library"? Well that may not mean anything to you,
+      but that means a lot to me. One whole hell of a lot.
+    </p>
+    <p class="text-gray-600 leading-relaxed font-serif text-lg opacity-40 contrast-more:opacity-100">
+        Sure, go ahead, laugh if you want to. I've seen your type before: Flashy, making the scene, flaunting convention. Yeah, I know what you're thinking. What's this guy making such a big stink about old library books? Well, let me give you a hint, junior.
+    </p>
+      </div> -->
